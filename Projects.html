@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://www.jefftastic.dev/projects.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Projects</title>
+    <link rel="stylesheet" href="./Projects_files/style.css">
+    <link rel="stylesheet" href="./Projects_files/gallery.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Projects_files/css2" rel="stylesheet">
+</head>
+<body>
+
+<header id="navbar-container"><nav class="navbar" id="navbar">
+    <div class="title" id="nav_title">www.jefftastic.dev</div>
+    <a class="element" id="nav_about" href="https://www.jefftastic.dev/index.html">about</a>
+    <u><a class="element" id="nav_projects" href="https://www.jefftastic.dev/projects.html">projects</a></u>
+    <a class="element" id="nav_blog">blog</a>
+</nav>
+<hr>
+</header>
+
+<main>
+    <div id="gallery-view">
+        <div id="project-grid" class="grid"><div class="project-card">
+            <div id="preview-container-torkue">
+                <div class="card-image placeholder-image">...</div>
+            </div>
+            <div class="card-text">
+                <h3 style="margin: 0 0 8px 0;">TORKUE</h3>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <small style="color: #666;">2026-06-01</small> 
+                    <div class="bordered-label tag">Game</div><div class="bordered-label tag">C#</div><div class="bordered-label tag active">Active</div>
+                </div>
+            </div>
+        </div><div class="project-card">
+            <div id="preview-container-jep-godot"><img src="./Projects_files/jep-godot.png" alt="Jeffy Events 2 (JEP) preview" class="card-image"></div>
+            <div class="card-text">
+                <h3 style="margin: 0 0 8px 0;">Jeffy Events 2 (JEP)</h3>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <small style="color: #666;">2026-05-28</small> 
+                    <div class="bordered-label tag">Godot Plugin</div><div class="bordered-label tag">GdScript</div><div class="bordered-label tag inactive">Inactive</div>
+                </div>
+            </div>
+        </div><div class="project-card">
+            <div id="preview-container-cave-story-td"><img src="./Projects_files/cave-story-td.webp" alt="Cave Story: The Desolate preview" class="card-image"></div>
+            <div class="card-text">
+                <h3 style="margin: 0 0 8px 0;">Cave Story: The Desolate</h3>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <small style="color: #666;">2025-12-22</small> 
+                    <div class="bordered-label tag">Game</div><div class="bordered-label tag">GdScript</div><div class="bordered-label tag active">Active</div>
+                </div>
+            </div>
+        </div><div class="project-card">
+            <div id="preview-container-mite-renewed"><img src="./Projects_files/mite-renewed.png" alt="Minecraft is Too Easy Renewed preview" class="card-image"></div>
+            <div class="card-text">
+                <h3 style="margin: 0 0 8px 0;">Minecraft is Too Easy Renewed</h3>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <small style="color: #666;">2025-08-02</small> 
+                    <div class="bordered-label tag">Mod</div><div class="bordered-label tag">Java</div><div class="bordered-label tag active">Active</div>
+                </div>
+            </div>
+        </div><div class="project-card">
+            <div id="preview-container-newman-network"><img src="./Projects_files/newman-network.png" alt="Newman Network: Channel 64 preview" class="card-image"></div>
+            <div class="card-text">
+                <h3 style="margin: 0 0 8px 0;">Newman Network: Channel 64</h3>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <small style="color: #666;">2024-01-01</small> 
+                    <div class="bordered-label tag">Game</div><div class="bordered-label tag">GdScript</div><div class="bordered-label tag finished">Finished</div>
+                </div>
+            </div>
+        </div></div>
+    </div>
+
+    <div id="detail-view" class="hidden">
+        <div class="project-header">
+
+            <div class="project-info">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <div class="project-meta">
+                    <span id="detail-date"></span>
+                    <div id="detail-tag"></div>
+                </div>
+            </div>
+
+            <a class="link-button back" onclick="showGallery()">← Back</a>
+
+        </div>
+
+        <div id="detail-media"></div>
+        <div id="detail-links" class="detail-links"></div>
+        <div id="detail-description"></div>
+    </div>
+</main>
+
+<div id="fullscreen-modal" class="modal hidden" onclick="closeFullscreen()">
+    <span class="close-btn">×</span>
+    <button class="carousel-btn prev modal-btn" id="fs-prev-button">❮</button>
+    <img id="fs-media" src="https://www.jefftastic.dev/projects.html" alt="Fullscreen Preview">
+    <button class="carousel-btn next modal-btn" id="fs-next-button">❯</button>
+    <p id="fullscreen-alt-text" class="bordered-label"></p>
+</div>
+
+<script src="./Projects_files/gallery.js.Без названия"></script>
+
+<header id="footer-container"><footer>
+    <hr>
+    <div class="links">
+        <a href="https://www.github.com/jeffinitup">Github</a>
+        <a href="https://ko-fi.com/jefftastic">Donate</a>
+    </div>
+
+    <p>Jeffrey M. © 2026</p>
+</footer></header>
+
+
+</body></html>
