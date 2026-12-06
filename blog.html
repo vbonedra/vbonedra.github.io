@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <title>vbonedra - blog</title>
+  <link rel="stylesheet" href="./index/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index/css2" rel="stylesheet">
+</head>
+
+<body>
+
+<header id="navbar-container">
+  <nav class="navbar" id="navbar">
+    <div class="title" id="nav_title">vbonedra.site</div>
+    <a class="element" id="nav_about" href="https://vbonedra.site/index.html">about</a>
+    <a class="element" id="nav_projects" href="https://vbonedra.site/projects.html">projects</a>
+    <u><a class="element" id="nav_blog" href="https://vbonedra.site/blog.html">blog</a></u>
+  </nav>
+  <hr>
+</header>
+
+<main>
+
+<!--  blog naming rules: [DAY]+[MONTH in letter form]+[YEAR offset] -->
+
+  <p>Here u can see me lose sanity:</p>
+
+  <ul id="blog-list">Loading posts...</ul>
+
+  <script>
+    async function loadBlogPosts() {
+      const listEl = document.getElementById('blog-list');
+      // Uses GitHub's public API to read the contents of 'blog' folder
+      const apiUrl = 'https://github.com';
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error('Could not fetch folder');
+
+        const files = await response.json();
+        listEl.innerHTML = ''; // Clear "Loading posts..."
+
+        const htmlFiles = files.filter(file => file.type === 'file' && file.name.endsWith('.html'));
+
+        if (htmlFiles.length === 0) {
+          listEl.innerHTML = '<li>No posts yet.</li>';
+          return;
+        }
+
+        htmlFiles.forEach(file => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+
+          a.href = `./blog/${encodeURIComponent(file.name)}`;
+
+          li.appendChild(a);
+          listEl.appendChild(li);
+        });
+      } catch (error) {
+        listEl.innerHTML = '<li>Failed to load posts.</li>';
+        console.error(error);
+      }
+    }
+
+    loadBlogPosts();
+  </script>
+
+</main>
+
+<header id="footer-container">
+  <footer>
+    <hr>
+    <div class="links">
+      <a href="https://www.github.com/vbonedra">Github</a>
+      <a href="https://www.youtube.com/@milvkf_6847">YouTube</a>
+      <a href="https://www.twitch.tv/vb1dra">Twitch</a>
+      <a class="element" href="https://vbonedra.site/donate.html">donate</a>
+    </div>
+
+    <p>vbonedra © 2026</p>
+  </footer>
+</header>
+
+</body></html>
