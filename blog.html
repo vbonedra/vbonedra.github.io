@@ -32,7 +32,7 @@
   <script>
     async function loadBlogPosts() {
       const listEl = document.getElementById('blog-list');
-      const apiUrl = 'https://github.com';
+      const apiUrl = 'https://api.github.com/repos/vbonedra/vbonedra.github.io/contents/blog';
 
       function parseFilename(filename) {
         const clean = filename.replace('.html', '').toLowerCase();
