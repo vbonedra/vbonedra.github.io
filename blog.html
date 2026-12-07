@@ -23,7 +23,7 @@
 
 <main>
 
-<!--  blog naming rules: [DAY]+[MONTH in letter form]+[YEAR offset] -->
+<!--  blog naming rules: [DAY]+[MONTH in letter form]+[YEAR offset]+[POST position] -->
 
   <p>Here u can see me lose sanity:</p>
 
@@ -32,15 +32,27 @@
   <script>
     async function loadBlogPosts() {
       const listEl = document.getElementById('blog-list');
-      // Uses GitHub's public API to read the contents of 'blog' folder
-      const apiUrl = 'https://github.com/vbonedra/vbonedra.github.io';
+      const apiUrl = 'https://github.com';
+
+      function parseFilename(filename) {
+        const clean = filename.replace('.html', '').toLowerCase();
+        const match = clean.match(/^(\d{2})([a-l])(\d{2})([a-z]*)$/);
+        if (!match) return null;
+
+        return {
+          day: parseInt(match[1], 10),
+          month: match[2].charCodeAt(0) - 97, // 'a' = 0 (Jan) ... 'l' = 11 (Dec)
+          year: 2000 + parseInt(match[3], 10),
+          post: match[4] || ''
+        };
+      }
 
       try {
         const response = await fetch(apiUrl);
         if (!response.ok) throw new Error('Could not fetch folder');
 
         const files = await response.json();
-        listEl.innerHTML = ''; // Clear "Loading posts..."
+        listEl.innerHTML = '';
 
         const htmlFiles = files.filter(file => file.type === 'file' && file.name.endsWith('.html'));
 
@@ -49,11 +61,29 @@
           return;
         }
 
+        // year -> month -> day -> post
+        htmlFiles.sort((fileA, fileB) => {
+          const a = parseFilename(fileA.name);
+          const b = parseFilename(fileB.name);
+
+          // non-matching at the bottom
+          if (!a && !b) return fileA.name.localeCompare(fileB.name);
+          if (!a) return 1;
+          if (!b) return -1;
+
+          if (b.year !== a.year) return b.year - a.year;
+          if (b.month !== a.month) return b.month - a.month;
+          if (b.day !== a.day) return b.day - a.day;
+          return b.post.localeCompare(a.post);
+        });
+
         htmlFiles.forEach(file => {
           const li = document.createElement('li');
           const a = document.createElement('a');
 
           a.href = `./blog/${encodeURIComponent(file.name)}`;
+          // original filename (e.g., "07a18a")
+          a.textContent = file.name.replace('.html', '');
 
           li.appendChild(a);
           listEl.appendChild(li);
@@ -66,6 +96,8 @@
 
     loadBlogPosts();
   </script>
+
+
 
 </main>
 
